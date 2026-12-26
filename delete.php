@@ -1,4 +1,5 @@
 <?php
+require 'auth_check.php';
 require __DIR__ . '/connect.php';
 
 $id = filter_var($_GET['id'] ?? '', FILTER_VALIDATE_INT);
@@ -41,6 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Delete Module | Schooly</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -54,6 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <nav class="main-nav">
         <ul>
             <li><a href="index.php">&larr; Back to Modules</a></li>
+            <li><a href="logout.php">Logout</a></li>
         </ul>
     </nav>
 </header>
@@ -74,6 +77,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </form>
     </section>
 </div>
+
+<footer class="site-footer">
+    <p class="copyright">&copy; 2026 Schooly Study Portal. All rights reserved.</p>
+</footer>
 
 </body>
 </html>

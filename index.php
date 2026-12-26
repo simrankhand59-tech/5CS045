@@ -1,7 +1,8 @@
 <?php
+require 'session_config.php';
 require __DIR__ . '/connect.php';
 
-$search  = trim($_GET['q'] ?? '');$filter  = trim($_GET['filter'] ?? '');$page    = max(1, (int) ($_GET['page'] ?? 1));$perPage = 3; // Set to 3 so you can test Page 2 with 4 courses (or change to 10)
+$search  = trim($_GET['q'] ?? '');$filter  = trim($_GET['filter'] ?? '');$page    = max(1, (int) ($_GET['page'] ?? 1));$perPage = 3;
 
 $where  = [];$params = [];
 
@@ -52,6 +53,12 @@ $levels =$pdo->query('SELECT level_id, level_name FROM levels ORDER BY level_id'
             <li><a href="#multimedia">Lectures</a></li>
             <li><a href="#guides">Study Guides</a></li>
             <li><a href="#notices">Notices</a></li>
+            <?php if (isset($_SESSION['user_id'])): ?>
+                <li><a href="logout.php">Logout</a></li>
+            <?php else: ?>
+                <li><a href="login.php">Login</a></li>
+                <li><a href="register.php">Register</a></li>
+            <?php endif; ?>
         </ul>
     </nav>
 </header>
@@ -68,7 +75,6 @@ $levels =$pdo->query('SELECT level_id, level_name FROM levels ORDER BY level_id'
         <section id="modules" class="content-section">
             <h2>Core Semester Modules</h2>
 
-            <!-- Search & Filter Bar -->
             <form method="get" action="index.php" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; align-items: center;">
                 <input type="search" name="q" placeholder="Search module title or code..." value="<?= htmlspecialchars($search) ?>" style="padding: 8px 12px; border: 1px solid #ccc; border-radius: 5px; flex: 1; min-width: 180px;">
 
@@ -113,7 +119,6 @@ $levels =$pdo->query('SELECT level_id, level_name FROM levels ORDER BY level_id'
                     <?php endforeach; ?>
                 </div>
 
-                <!-- Pagination -->
                 <div style="margin-top: 20px; display: flex; gap: 8px;">
                     <?php for ($i = 1; $i <= $totalPages; $i++): ?>
                         <?php
@@ -168,33 +173,4 @@ $levels =$pdo->query('SELECT level_id, level_name FROM levels ORDER BY level_id'
         <div class="sidebar-widget" id="guides">
             <h3>Quick External Links</h3>
             <ul class="quick-links">
-                <li><a href="https://www.w3schools.com/html/" target="_blank" rel="noopener">W3Schools Html Tutorial</a></li>
-                <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener">W3Schools CSS Tutorial</a></li>
-            </ul>
-        </div>
-    </aside>
-</div>
-
-<footer class="site-footer">
-    <div class="footer-grid">
-        <div>
-            <h3>Schooly</h3>
-            <p>Student Learning Resource Platform for Semester 3 Modules.</p>
-        </div>
-        <div>
-            <h4>Navigation</h4>
-            <ul>
-                <li><a href="index.php">Modules</a></li>
-                <li><a href="add.php">Add Module</a></li>
-            </ul>
-        </div>
-        <div>
-            <h4>Course Info</h4>
-            <p>5CS045 Full Stack Web Development</p>
-        </div>
-    </div>
-    <p class="copyright">&copy; 2026 Schooly Study Portal. All rights reserved.</p>
-</footer>
-
-</body>
-</html>
+                <li><a href="https://www.w3schools.com/html/" target="_blank" rel="noopener
